@@ -1,6 +1,6 @@
 package com.example.model
 
-import com.jk.book_tracker.data.local.database.entity.BookEntity
+import com.jk.book_tracker.domain.Book
 import com.google.gson.annotations.SerializedName
 
 data class SerpDto(
@@ -55,9 +55,9 @@ data class SerpapiPagination(
     val next: String
 )
 
-fun SerpDto.toDomain(): List<BookEntity> {
+fun SerpDto.toDomain(): List<Book> {
     return imagesResults.map { item ->
-        BookEntity(
+        Book(
             title = "",
             cover = item.serpapiThumbnail,
         )

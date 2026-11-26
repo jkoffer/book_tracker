@@ -2,7 +2,7 @@ package com.jk.book_tracker.features.add_book.tags
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jk.book_tracker.data.local.database.entity.TagEntity
+import com.jk.book_tracker.domain.Tag
 import com.jk.book_tracker.data.repository.TagRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,7 +20,7 @@ class TagViewModel @Inject constructor(
         emptyList()
     )
 
-    fun addTag(tag: TagEntity) {
+    fun addTag(tag: Tag) {
         viewModelScope.launch {
             repository.addTag(tag)
         }

@@ -44,8 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.jk.book_tracker.data.local.database.entity.BookEntity
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.domain.Book
+import com.jk.book_tracker.domain.BookWithTags
 import com.jk.book_tracker.features.home.book_list.BookCoverTileWithTransition
 import com.jk.book_tracker.features.home.BookViewModel
 import com.jk.book_tracker.utils.popBackStackIfCurrent
@@ -402,7 +402,7 @@ private fun BookDetailsPreview() {
                 onDelete = {},
                 animatedVisibilityScope = this,
                 book = BookWithTags(
-                    book = BookEntity(
+                    book = Book(
                         title = "Cesarz wszech chorób",
                         subtitle = "Opowieść o raku",
                         author = "Siddhartha Mukherjee",

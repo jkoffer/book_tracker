@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.domain.BookWithTags
 
 @Composable
 fun SharedTransitionScope.BookGridTile(

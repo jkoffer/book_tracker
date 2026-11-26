@@ -1,6 +1,6 @@
 package com.jk.book_tracker.data.remote.dto
 
-import com.jk.book_tracker.data.local.database.entity.BookEntity
+import com.jk.book_tracker.domain.Book
 import com.google.gson.annotations.SerializedName
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -59,7 +59,7 @@ data class Doc(
 )
 
 @OptIn(ExperimentalUuidApi::class)
-fun OpenLibrarySearchBookDto.toDomain(): List<BookEntity> {
+fun OpenLibrarySearchBookDto.toDomain(): List<Book> {
     return docs.orEmpty().map { doc ->
         val coverUrl = when {
             doc.coverI != null -> "https://covers.openlibrary.org/b/id/${doc.coverI}-L.jpg"
@@ -72,7 +72,7 @@ fun OpenLibrarySearchBookDto.toDomain(): List<BookEntity> {
             ?.joinToString(", ")
             ?.takeIf { it.isNotBlank() }
 
-        BookEntity(
+        Book(
             id = doc.key?.takeIf { it.isNotBlank() } ?: Uuid.random().toString(),
             openLibKey = doc.coverEditionKey,
             isbn = null,

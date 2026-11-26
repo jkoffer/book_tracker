@@ -34,12 +34,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.jk.book_tracker.data.local.database.entity.TagEntity
+import com.jk.book_tracker.domain.Tag
 
 @Composable
 fun AddTagScreen(
-    tag: TagEntity? = null,
-    onDismiss: (tag: TagEntity?) -> Unit,
+    tag: Tag? = null,
+    onDismiss: (tag: Tag?) -> Unit,
     viewModel: TagViewModel = hiltViewModel()
 ) {
     val titleController = rememberTextFieldState()
@@ -53,7 +53,7 @@ fun AddTagScreen(
     }
 
     fun onSubmit() {
-        val newTag = TagEntity(
+        val newTag = Tag(
             title = titleController.text.toString()
         )
 
@@ -82,7 +82,7 @@ fun AddTagScreen(
 private fun AddTagScreenContent(
     isEditMode: Boolean = false,
     titleController: TextFieldState,
-    onDismiss: (tag: TagEntity?) -> Unit,
+    onDismiss: (tag: Tag?) -> Unit,
     onSubmit: () -> Unit,
     onDelete: () -> Unit,
 ) {

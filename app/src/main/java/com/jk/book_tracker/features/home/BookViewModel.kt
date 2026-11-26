@@ -2,7 +2,7 @@ package com.jk.book_tracker.features.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.domain.BookWithTags
 import com.jk.book_tracker.data.repository.BookRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted

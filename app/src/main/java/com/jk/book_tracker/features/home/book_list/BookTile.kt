@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.domain.BookWithTags
 
 @Composable
 fun BookTile(

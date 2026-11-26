@@ -1,7 +1,7 @@
 package com.jk.book_tracker.features.add_book.domain
 
-import com.jk.book_tracker.data.local.database.entity.TagEntity
 import com.jk.book_tracker.domain.ReadingStatus
+import com.jk.book_tracker.domain.Tag
 
 data class AddBookFormState(
     val id: String? = null,
@@ -15,7 +15,7 @@ data class AddBookFormState(
 
     val readingStatus: ReadingStatus = ReadingStatus.WANT_TO_READ,
     val rating: Int? = null,
-    val tags: List<TagEntity> = emptyList(),
+    val tags: List<Tag> = emptyList(),
     val notes: String? = null,
 
 

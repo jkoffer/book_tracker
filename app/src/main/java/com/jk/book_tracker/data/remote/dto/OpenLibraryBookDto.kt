@@ -1,7 +1,7 @@
 package com.jk.book_tracker.data.remote.dto
 
-import com.jk.book_tracker.data.local.database.entity.BookEntity
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.domain.Book
+import com.jk.book_tracker.domain.BookWithTags
 import com.jk.book_tracker.domain.ReadingStatus
 import com.google.gson.annotations.SerializedName
 
@@ -34,7 +34,7 @@ fun OpenLibraryBookDto.toDomain(scannedIsbn: String?): BookWithTags {
     val publisherName = publishers?.firstOrNull()
 
     return BookWithTags(
-        book = BookEntity(
+        book = Book(
             id = "",
             cover = coverUrl,
             title = title ?: "",

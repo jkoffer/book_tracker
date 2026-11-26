@@ -1,6 +1,6 @@
 package com.jk.book_tracker.features.filters.domain
 
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.domain.BookWithTags
 
 enum class SortByOptions(val value: String, val comparator: Comparator<in BookWithTags>) {
     DATE_ADDED_NEWEST("Newest date", compareBy { it.book.addedAt }),

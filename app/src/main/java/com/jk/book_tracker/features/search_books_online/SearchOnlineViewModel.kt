@@ -2,7 +2,7 @@ package com.jk.book_tracker.features.search_books_online
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jk.book_tracker.data.local.database.entity.BookEntity
+import com.jk.book_tracker.domain.Book
 import com.jk.book_tracker.data.repository.BookRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,8 +15,8 @@ import javax.inject.Inject
 class SearchOnlineViewModel @Inject constructor(
     private val bookRepository: BookRepository
 ) : ViewModel() {
-    private val _searchResults = MutableStateFlow<List<BookEntity>>(emptyList())
-    val searchResults: StateFlow<List<BookEntity>> = _searchResults.asStateFlow()
+    private val _searchResults = MutableStateFlow<List<Book>>(emptyList())
+    val searchResults: StateFlow<List<Book>> = _searchResults.asStateFlow()
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()

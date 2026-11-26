@@ -41,8 +41,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.jk.book_tracker.data.local.database.entity.TagEntity
 import com.jk.book_tracker.domain.ReadingStatus
+import com.jk.book_tracker.domain.Tag
 import com.jk.book_tracker.features.add_book.tags.TagViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,7 +74,7 @@ fun FilterModal(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FilterModalContent(
-    tags: List<TagEntity>,
+    tags: List<Tag>,
     selectedStatuses: Set<ReadingStatus>,
     onStatusToggle: (ReadingStatus) -> Unit,
     selectedTagIds: Set<String>,

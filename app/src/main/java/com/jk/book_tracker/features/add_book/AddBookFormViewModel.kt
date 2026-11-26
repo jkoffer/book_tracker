@@ -7,8 +7,8 @@ import androidx.compose.runtime.setValue
 import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.jk.book_tracker.data.local.database.entity.BookEntity
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.domain.Book
+import com.jk.book_tracker.domain.BookWithTags
 import com.jk.book_tracker.data.local.storage.ImageManager
 import com.jk.book_tracker.data.repository.BookRepository
 import com.jk.book_tracker.features.add_book.domain.AddBookFormEvent
@@ -114,7 +114,7 @@ class AddBookFormViewModel @Inject constructor(
             }
 
             val book = if (state.id.isNullOrBlank()) {
-                BookEntity(
+                Book(
                     cover = cover,
                     title = state.title,
                     subtitle = state.subtitle,
@@ -128,7 +128,7 @@ class AddBookFormViewModel @Inject constructor(
                     notes = state.notes,
                 )
             } else {
-                BookEntity(
+                Book(
                     id = state.id!!,
                     cover = cover,
                     title = state.title,

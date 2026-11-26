@@ -6,14 +6,18 @@ import com.jk.book_tracker.BuildConfig
 import com.jk.book_tracker.data.local.database.AppDatabase
 import com.jk.book_tracker.data.local.database.dao.BookDao
 import com.jk.book_tracker.data.local.database.dao.BookTagDao
-import com.jk.book_tracker.data.local.database.entity.BookEntity
 import com.jk.book_tracker.data.local.database.entity.BookTagCrossRefEntity
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.data.local.database.relation.toDomain
+import com.jk.book_tracker.data.local.database.relation.toEntity
+import com.jk.book_tracker.domain.Book
+import com.jk.book_tracker.domain.BookWithTags
 import com.jk.book_tracker.data.remote.api.OpenLibraryApi
 import com.jk.book_tracker.data.remote.api.SerpApi
 import com.jk.book_tracker.data.remote.dto.toDomain
 import com.example.model.toDomain
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class BookRepository @Inject constructor(
@@ -23,29 +27,32 @@ class BookRepository @Inject constructor(
     private val openLibraryApiService: OpenLibraryApi,
     private val serpApiService: SerpApi,
 ) {
-    val booksWithTags = bookDao.getBooksWithTags()
+    val booksWithTags: Flow<List<BookWithTags>> = bookDao.getBooksWithTags().map { list ->
+        list.map { it.toDomain() }
+    }
 
     suspend fun getBookWithTags(id: String): BookWithTags? {
-        return bookDao.getBookWithTag(id)
+        return bookDao.getBookWithTag(id)?.toDomain()
     }
 
     suspend fun getAllBooks(): List<BookWithTags> {
-        return bookDao.getBooksWithTags().first()
+        return bookDao.getBooksWithTags().first().map { it.toDomain() }
     }
 
     suspend fun addBookWithTags(bookWithTags: BookWithTags) {
-        val crossRefs = bookWithTags.tags.map { tag ->
+        val entity = bookWithTags.toEntity()
+        val crossRefs = entity.tags.map { tag ->
             BookTagCrossRefEntity(
-                bookId = bookWithTags.book.id,
+                bookId = entity.book.id,
                 tagId = tag.id
             )
         }
 
         db.withWriteTransaction {
-            bookDao.insertBook(bookWithTags.book)
+            bookDao.insertBook(entity.book)
 
             // Clear all tags of this book
-            bookTagDao.deleteAllTagsFromBook(bookWithTags.book.id)
+            bookTagDao.deleteAllTagsFromBook(entity.book.id)
 
             // Insert new tags (if any)
             if (crossRefs.isNotEmpty()) {
@@ -55,9 +62,10 @@ class BookRepository @Inject constructor(
     }
 
     suspend fun addBooksWithTags(bookWithTags: List<BookWithTags>) {
-        val books = bookWithTags.map { it.book }
-        val bookIds = bookWithTags.map { it.book.id }
-        val crossRefs = bookWithTags.flatMap { item ->
+        val entities = bookWithTags.map { it.toEntity() }
+        val books = entities.map { it.book }
+        val bookIds = entities.map { it.book.id }
+        val crossRefs = entities.flatMap { item ->
             item.tags.map { tag ->
                 BookTagCrossRefEntity(
                     bookId = item.book.id,
@@ -118,7 +126,7 @@ class BookRepository @Inject constructor(
         return null
     }
 
-    suspend fun findBooksByTitle(title: String): List<BookEntity>? {
+    suspend fun findBooksByTitle(title: String): List<Book>? {
         try {
             val response = openLibraryApiService.findBooksByTitle(
                 title = title,
@@ -140,7 +148,7 @@ class BookRepository @Inject constructor(
         return null
     }
 
-    suspend fun findBookCoversByTitle(title: String): List<BookEntity>? {
+    suspend fun findBookCoversByTitle(title: String): List<Book>? {
         val apiKey = BuildConfig.SERP_API_KEY
 
         try {

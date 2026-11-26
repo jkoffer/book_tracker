@@ -29,20 +29,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.jk.book_tracker.data.local.database.entity.TagEntity
+import com.jk.book_tracker.domain.Tag
 import com.jk.book_tracker.features.add_book.tags.AddTagScreen
 import com.jk.book_tracker.features.add_book.tags.TagViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TagField(
-    value: List<TagEntity>,
-    onValueChange: (List<TagEntity>) -> Unit,
+    value: List<Tag>,
+    onValueChange: (List<Tag>) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     var showDialog by remember { mutableStateOf(false) }
 
-    fun onTagSelect(tag: TagEntity) {
+    fun onTagSelect(tag: Tag) {
         if (value.contains(tag)) {
             onValueChange(value - tag)
         } else {
@@ -109,11 +109,11 @@ fun TagField(
 
 @Composable
 fun TagsList(
-    selectedTags: List<TagEntity>,
-    onTagSelect: (TagEntity) -> Unit,
+    selectedTags: List<Tag>,
+    onTagSelect: (Tag) -> Unit,
     viewModel: TagViewModel = hiltViewModel()
 ) {
-    var editingTag by remember { mutableStateOf<TagEntity?>(null) }
+    var editingTag by remember { mutableStateOf<Tag?>(null) }
 
     val tags by viewModel.tags.collectAsStateWithLifecycle()
 

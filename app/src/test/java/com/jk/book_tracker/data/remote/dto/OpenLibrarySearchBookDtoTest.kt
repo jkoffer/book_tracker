@@ -9,7 +9,7 @@ import org.junit.Test
 class OpenLibrarySearchBookDtoTest {
 
     @Test
-    fun `toDomain maps docs to BookEntity list correctly`() {
+    fun `toDomain maps docs to Book list correctly`() {
         val dto = OpenLibrarySearchBookDto(
             docs = listOf(
                 Doc(

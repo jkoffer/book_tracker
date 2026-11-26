@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.domain.BookWithTags
 import com.jk.book_tracker.features.common.MySearchBar
 import com.jk.book_tracker.features.home.book_list.BookTile
 import com.jk.book_tracker.utils.popBackStackIfCurrent

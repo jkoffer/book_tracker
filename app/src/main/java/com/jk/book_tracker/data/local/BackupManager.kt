@@ -4,7 +4,11 @@ import android.content.Context
 import android.net.Uri
 import android.widget.Toast
 import com.jk.book_tracker.data.local.database.entity.TagEntity
+import com.jk.book_tracker.data.local.database.entity.toDomain
+import com.jk.book_tracker.data.local.database.entity.toEntity
 import com.jk.book_tracker.data.local.database.relation.BookWithTags
+import com.jk.book_tracker.data.local.database.relation.toDomain
+import com.jk.book_tracker.data.local.database.relation.toEntity
 import com.jk.book_tracker.data.repository.BookRepository
 import com.jk.book_tracker.data.repository.TagRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -87,8 +91,8 @@ class BackupManager @Inject constructor(
                 }
             }
 
-            tagsRepository.addTags(decodedJson.tags)
-            bookRepository.addBooksWithTags(books)
+            tagsRepository.addTags(decodedJson.tags.map { it.toDomain() })
+            bookRepository.addBooksWithTags(books.map { it.toDomain() })
 
             withContext(Dispatchers.Main) {
                 Toast.makeText(context, "Import successful", Toast.LENGTH_SHORT).show()
@@ -103,8 +107,8 @@ class BackupManager @Inject constructor(
 
     suspend fun export(uri: Uri) = withContext(Dispatchers.IO) {
         try {
-            val originalBooks = bookRepository.getAllBooks()
-            val originalTags = tagsRepository.getAllTags()
+            val originalBooks = bookRepository.getAllBooks().map { it.toEntity() }
+            val originalTags = tagsRepository.getAllTags().map { it.toEntity() }
 
             val booksForJson = originalBooks.map {
                 if (it.book.cover.isNullOrEmpty()) {
